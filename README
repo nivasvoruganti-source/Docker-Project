@@ -1,0 +1,28 @@
+# DOCKER PROJECT
+Run untrusted Python code in Docker safely (learning project).
+
+## Run
+1. docker installed
+2. python -m venv venv
+3. pip install -r requirements.txt
+4. python app.py
+
+## Security measures
+- Timeout enforced (10s)
+- Memory limit: 128MB
+- Network disabled: --network none
+- Read-only container filesystem: --read-only
+- PIDs limit to prevent fork bombs
+- Max code length: 5000 chars
+
+## Tests Codes
+- Normal
+![alt text](<Screenshot 2025-12-11 043036.png>)
+-Infinite loop (timeout test)
+![alt text](<Screenshot 2025-12-11 051249-2.png>)
+-Memory hog
+![alt text](<Screenshot 2025-12-11 051500.png>)
+-Network access blocked
+![alt text](<Screenshot 2025-12-11 051512.png>)
+
+
